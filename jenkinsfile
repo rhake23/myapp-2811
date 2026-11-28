@@ -40,8 +40,7 @@ pipeline {
                 echo 'Running SonarQube analysis..'
                 withSonarQubeEnv('sonarqube-server') {
                     sh 'mvn sonar:sonar -Dsonar.organization=rhake23 -Dsonar.projectKey=rhake23' 
-                }
-                    junit 
+                } 
             }
         }
     }
