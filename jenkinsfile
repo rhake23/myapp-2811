@@ -27,7 +27,7 @@ pipeline {
             }
             post {
                 success {
-                    junit '**/target/surefire-reports/*.xml'
+                    echo 'Unit tests passed successfully.'
                 }
                 failure {
                     echo 'Unit tests failed. Please check the reports.'
@@ -41,6 +41,7 @@ pipeline {
                 withSonarQubeEnv('sonarqube-server') {
                     sh 'mvn sonar:sonar -Dsonar.organization=rhake23 -Dsonar.projectKey=rhake23' 
                 }
+                    junit 
             }
         }
     }
