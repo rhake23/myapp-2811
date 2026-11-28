@@ -30,7 +30,7 @@ pipeline {
 
         stage('Code review with SonarQube') {
             steps {
-                echo 'Running SonarQube analysis...'
+                echo 'Running SonarQube analysis..'
                 withSonarQubeEnv('sonarqube-server') {
                     sh 'mvn sonar:sonar -Dsonar.organization=rhake23 -Dsonar.projectKey=rhake23' 
                 }
